@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>צ׳ק ליסט לכלה</title>
+<meta name="claude:search" content="מערכת צ׳ק ליסט וניהול משימות לכלה ישראלית לקראת החתונה. הכלה בוחרת אילו אירועים היא עושה (חינה, הפרשת חלה, מקווה, ערב רווקות, שבת כלה, חתונה) והמערכת בונה לה משימות עם דד ליין, מעקב ספקים ותקציב. עיצוב נקי ומינימלסטי לנייד, בעברית.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f4;--card:#fff;--ink:#2b2523;--mute:#8a7f7a;--line:#eee6e1;--acc:#b9857a;--acc2:#f6ebe7;--ok:#7a9a82;--warn:#c0594f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1918;--card:#272220;--ink:#f3ece8;--mute:#a69b95;--line:#3a3331;--acc:#d9a59a;--acc2:#3a2c2a;--ok:#8fb397;--warn:#e07b70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1918;--card:#272220;--ink:#f3ece8;--mute:#a69b95;--line:#3a3331;--acc:#d9a59a;--acc2:#3a2c2a;--ok:#8fb397;--warn:#e07b70;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Heebo,system-ui,Arial,sans-serif}
+#app{max-width:480px;margin:0 auto;padding:18px 16px 96px}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:15px;margin:22px 0 8px;color:var(--mute);font-weight:500}
+p{margin:0 0 12px;color:var(--mute)}
+.card,.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.hero{text-align:center;padding:20px 14px;background:var(--acc2);border-radius:20px;margin-bottom:14px}
+.hero .big{font-size:56px;font-weight:700;color:var(--acc);line-height:1.1}.sm{font-size:13px;color:var(--mute)}
+.bar{height:6px;background:var(--card);border-radius:9px;margin:12px 20px 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{width:100%;background:var(--acc);color:#fff;border:0;border-radius:14px;padding:13px;font-weight:700;margin-top:10px}
+.btn.g{background:none;color:var(--mute);font-weight:500;margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-size:14px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.fl{overflow-x:auto;white-space:nowrap;display:flex;gap:8px;padding-bottom:4px;margin:0 -16px;padding-inline:16px}.fl .chip{flex:none}
+.rh{display:flex;gap:12px;align-items:center}.rt{flex:1;display:flex;flex-direction:column;cursor:pointer}.rt span{font-size:12.5px;color:var(--mute)}
+.ck{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--acc);background:none;color:#fff;font-size:14px;padding:0;flex:none}
+.dn .ck{background:var(--ok);border-color:var(--ok)}.dn .rt b{text-decoration:line-through;color:var(--mute);font-weight:400}
+.late .rt span{color:var(--warn)}
+label{display:block;font-size:13px;color:var(--mute);margin-top:10px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.det{border-top:1px solid var(--line);margin-top:12px;padding-top:2px}
+.lnk{background:none;border:0;color:var(--warn);font-size:13px;margin-top:12px;padding:0}
+nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;max-width:160px;background:none;border:0;padding:10px 4px;font-size:12px;color:var(--mute)}nav button.on{color:var(--acc);font-weight:700}nav b{display:block;font-size:19px}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0 22px}.dots i{width:22px;height:4px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--acc)}
+.ev{display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin-bottom:10px;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px}
+.ev.on{border-color:var(--acc);background:var(--acc2)}.ev em{font-style:normal;font-size:26px}
+.err{color:var(--warn);font-size:13px;margin-top:8px}
+.kv{display:flex;justify-content:space-between;padding:5px 0}.kv b{font-weight:700}
+.big2{font-size:26px;font-weight:700;color:var(--acc)}
+.evn{font-size:34px;color:var(--acc);margin:2px 0 14px}.evh{font-size:20px;font-weight:700;color:var(--ink);margin-top:28px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end}.by{display:flex;align-items:center;justify-content:center;gap:6px;margin:34px 0 0;color:var(--mute);font-size:13px;text-decoration:none}.by small{font-size:12px}.mdb{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}.mdc{background:var(--card);border-radius:20px;padding:22px;max-width:420px;width:100%;max-height:90%;overflow:auto}</style>
+</head>
+<body>
+<div id="app"></div><div id="md"></div>
+<script>
+const L=t=>t.split('|').map(x=>{const[a,b]=x.split(':');return[a,+b]});
+const EV={
+wedding:{n:'חתונה',it:L('אולם / גן אירועים:365|צלם סטילס ווידאו:300|שמלת כלה:270|דיג׳יי:240|קייטרינג:240|בר:240|מאפרת:240|מעצב שיער:240|שמלה שנייה / לוק לריקודים:180|וילת התארגנות:180|סט התארגנות:90|עיצוב ופרחים:150|במה:120|תאורה:120|אטרקציה לרחבה:120|עמדת מגנטים / צילום:120|הזמנות:120|אפליקציית אישורי הגעה:120|מיתוג:120|רב / עורך חופה:120|תשלום לרבנות:60|תשלום לאקו״ם:30|עדים לחופה:30|טבעות:90|תכשיטים ואביזרים:90|נעליים:90|תלית לחתן:90|חליפה לחתן:90|רכב חתן וכלה:60|זר כלה:60|כוס לשבירה:30|כיפות, מניפות ואקססוריז:60|עיצוב תפריטים:60|סלסלאות לשירותים:45|גומי על הבר (מחצלת בר):45|מתנות למלוות:45|מעטפות לספקים:14|ארוחת בוקר בבוקר החתונה (כלה, מלוות וספקים):14|אישור סופי עם כל הספקים:7')},
+henna:{n:'חינה',it:L('מקום:120|לוק / שמלת חינה:90|צלם:90|מאפרת ושיער:60|אוכל:60|שתייה:60|כלי הגשה:45|עוגה וקינוחים:45|מוזיקה / דיג׳יי:60|עיצוב:60|סושיאל:60|הזמנות:45')},
+challah:{n:'הפרשת חלה',it:L('מקום:45|מנחה / רבנית:45|הזמנות:30|לוק:30|אוכל:21|שתייה:21|כלי הגשה:21|עוגה וקינוחים:21|קיר עיצוב:30|מתנות לאורחות:21|צלם:30|סושיאל:30|חומרים וציוד לחלה:14')},
+chh:{n:'הפרשת חלה וחינה ביחד',s:'בבית, ואז מצטרפים לחינה',it:L('מקום (בית):90|מנחה / רבנית:60|לוק / שמלת חינה:90|מאפרת ושיער:60|אוכל:45|שתייה:45|כלי הגשה:30|עוגה וקינוחים:30|קיר עיצוב:45|מתנות לאורחות:30|מוזיקה / דיג׳יי:45|צלם:60|סושיאל:45|הזמנות:45|חומרים וציוד לחלה:14')},
+mikveh:{n:'מקווה',it:L('קביעת תור:30|הדרכת כלה:30|לוק / חלוק:14|כיבוד קליל (שתייה ועוגיות):7')},
+bach:{n:'ערב רווקות',it:L('מקום:60|אטרקציה:60|אוכל:30|שתייה:30|כלי הגשה:30|עוגה:21|קינוחים:21|דיג׳יי:45|צלם:45|סושיאל:45|עיצוב וקישוטים:30|הזמנות לחברות:30|חולצות ואקססוריז לחברות:30|מתנות לחברות:21|לוק לערב:14')},
+shabbat:{n:'שבת חתן',it:L('מקום:60|אוכל:30|שתייה:30|כלי הגשה:30|עוגה וקינוחים:21|עיצוב:30|לוק:30|אירוח ושינה:30|מתנות:21|צלם:30|סושיאל:30')}};
+const ORDER=['bach','challah','henna','chh','shabbat','mikveh','wedding'];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='bride-checklist-v1';let MD=true;try{if(localStorage.getItem(K+'-tip'))MD=false}catch(e){}
+const md=()=>`<div class="mdb"><div class="mdc" role="dialog" aria-modal="true"><h1 style="font-size:21px">לפני שמתחילים</h1><p style="color:var(--ink)">כדי שהנתונים שתמלאי יישמרו, פתחי את הקישור בכרום או בספארי בטלפון שלך, ולא מתוך אינסטגרם או וואטסאפ.</p><h2 style="margin-top:14px">בונוס: קיצור דרך במסך הבית</h2><p><b>באייפון (ספארי):</b> לחצי על כפתור השיתוף, ואז על "הוספה למסך הבית".<br><b>באנדרואיד (כרום):</b> לחצי על שלוש הנקודות בפינה, ואז על "הוספה למסך הבית" או "התקנת אפליקציה".</p><p class="sm">כדאי לעשות את זה לפני שמתחילות למלא, ולהמשיך להשתמש תמיד באותו מכשיר.</p><button class="btn" data-a="mc">הבנתי</button></div></div>`;let S=null,tab='t',OPEN=null,FILT='all',arm='',addOpen=false;
+let ob={step:0,name:'',date:'',evs:['wedding'],sel:{},dates:{},nd:{},x:{},err:''};
+try{const r=localStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const T0=new Date();T0.setHours(0,0,0,0);
+const P=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dl=i=>{if(i.o)return i.o;const e=S.ev[i.ev];if(!e||!e.date)return'';const d=P(e.date);d.setDate(d.getDate()-i.d);return iso(d)};
+const diff=s=>Math.round((P(s)-T0)/864e5),fd=s=>P(s).toLocaleDateString('he-IL',{day:'numeric',month:'long'});
+const rel=n=>n<0?'באיחור של '+(-n===1?'יום':-n+' ימים'):n===0?'היום':n===1?'מחר':'בעוד '+n+' ימים';
+const money=n=>'₪'+Math.round(n||0).toLocaleString('he-IL');
+const en=id=>EV[id]?EV[id].n:'כללי';
+const ords=ids=>ORDER.filter(x=>ids.includes(x));
+function wiz(){const s=ob.step,ids=ords(ob.evs),tot=2+ids.length;
+let h='<div class="dots">'+Array.from({length:tot},(_,k)=>'<i class="'+(k<=s?'on':'')+'"></i>').join('')+'</div>';
+if(s===0)h+=`<h1>היי כלה</h1><p>כמה שאלות קצרות והמערכת תיבנה בדיוק בשבילך.</p><label>איך קוראים לך?<input id="nm" data-ob="name" value="${esc(ob.name)}"></label><label>מתי החתונה?<input type="date" data-ob="date" value="${ob.date}"></label>`;
+else if(s===1)h+=`<h1>אילו אירועים יש לך?</h1><p>בחרי רק את מה שאת באמת עושה. אפשר לשנות אחר כך.</p>`+ORDER.filter(x=>x!=='wedding').map(x=>`<button class="ev ${ob.evs.includes(x)?'on':''}" data-a="te" data-e="${x}"><div><b>${EV[x].n}</b>${EV[x].s?`<br><span class="sm">${EV[x].s}</span>`:''}</div></button>`).join('')+`<div class="ev on"><div><b>חתונה</b><br><span class="sm">תמיד כלולה</span></div></div>`;
+else{const e=ids[s-2],E=EV[e];if(!ob.sel[e])ob.sel[e]=E.it.map(()=>1);const X=ob.x[e]||[];
+h+=`<div class="sm">האירוע</div><h1 class="evn">${E.n}</h1>`+(e==='wedding'?`<p>התאריך: ${ob.date?fd(ob.date):''}</p>`:`<label>מתי זה קורה?<input type="date" data-ob="d" data-e="${e}" value="${ob.dates[e]||''}"></label><button class="chip ${ob.nd[e]?'on':''}" style="margin-top:10px" data-a="nd" data-e="${e}">עוד לא יודעת, אמלא בהמשך</button>`)+`<h2>מה צריך לארגן? בחרי מה רלוונטי</h2><div class="chips">`+E.it.map((x,k)=>`<button class="chip ${ob.sel[e][k]?'on':''}" data-a="ci" data-e="${e}" data-k="${k}">${esc(x[0])}</button>`).join('')+X.map((x,k)=>`<button class="chip ${x[1]?'on':''}" data-a="cx" data-e="${e}" data-k="${k}">${esc(x[0])}</button>`).join('')+`</div><h2>משהו שלא ברשימה? הוסיפי</h2><div class="g2" style="grid-template-columns:1fr auto"><input id="xi" placeholder="למשל: צלם פולארויד"><button class="chip" data-a="xa" data-e="${e}">הוספה</button></div>`}
+if(ob.err)h+=`<div class="err">${ob.err}</div>`;
+return h+`<button class="btn" data-a="nx">${s===tot-1?'סיום, בואי נתחיל':'המשך'}</button>`+(s?'<button class="btn g" data-a="bk">חזרה</button>':'')}
+function mk(e){return EV[e].it.map((x,k)=>({id:e+k+Date.now().toString(36),ev:e,l:x[0],d:x[1],done:0}))}
+function finish(){const ids=ords(ob.evs);S={name:ob.name,ev:{},items:[],budget:0};
+ids.forEach(e=>{S.ev[e]={date:e==='wedding'?ob.date:ob.dates[e]||''};if(!ob.sel[e])ob.sel[e]=EV[e].it.map(()=>1);S.items.push(...mk(e).filter((_,k)=>ob.sel[e][k]));(ob.x[e]||[]).filter(x=>x[1]).forEach(x=>S.items.push({id:'x'+e+Math.random().toString(36).slice(2,7),ev:e,l:x[0],d:30,done:0}))});save()}
+function row(i){const d=dl(i),n=d?diff(d):null,o=OPEN===i.id;
+return`<div class="row ${i.done?'dn':''} ${!i.done&&n!==null&&n<0?'late':''}"><div class="rh"><button class="ck" data-a="tg" data-id="${i.id}" aria-label="סימון">${i.done?'✓':''}</button><div class="rt" data-a="op" data-id="${i.id}"><b>${esc(i.l)}</b><span>${en(i.ev)}${d?' · עד '+fd(d)+' · '+rel(n):' · ללא תאריך'}</span></div></div>${o?det(i):''}</div>`}
+const fld=(i,k,l,t,v)=>`<label>${l}<input data-f="${k}" data-id="${i.id}" type="${t}" ${t==='number'?'inputmode="numeric" min="0"':''} value="${esc(v??i[k]??'')}"></label>`;
+function det(i){return`<div class="det">${fld(i,'v','שם הספק','text')}${fld(i,'ph','טלפון','tel')}<div class="g2">${fld(i,'pr','מחיר סגור (₪)','number')}${fld(i,'pa','שולם עד כה (₪)','number')}</div>${fld(i,'pd','תאריך תשלום הבא','date')}${fld(i,'o','דד ליין למשימה','date',dl(i))}<button class="lnk" data-a="de" data-id="${i.id}">${arm==='d'+i.id?'בטוחה? לחצי שוב למחיקה':'מחיקת המשימה'}</button></div>`}
+function tasks(){const its=S.items,dn=its.filter(i=>i.done).length,wd=diff(S.ev.wedding.date);
+let h=`<div class="hero"><div class="sm">${S.name?'היי '+esc(S.name):''}</div><div class="big">${Math.max(wd,0)}</div><div class="sm">ימים לחתונה · ${fd(S.ev.wedding.date)}</div><div class="bar"><i style="width:${its.length?dn/its.length*100:0}%"></i></div><div class="sm">${dn} מתוך ${its.length} משימות הושלמו</div></div>`;
+h+='<div class="fl">'+['all',...Object.keys(S.ev),'gen'].map(x=>`<button class="chip ${FILT===x?'on':''}" data-a="fl" data-e="${x}">${x==='all'?'הכל':en(x)}</button>`).join('')+'</div>';
+const L=its.filter(i=>FILT==='all'||i.ev===FILT),srt=(a,b)=>(dl(a)||'9').localeCompare(dl(b)||'9');
+const G=[['באיחור',i=>{const d=dl(i);return d&&diff(d)<0}],['בחודש הקרוב',i=>{const d=dl(i);return d&&diff(d)<=30}],['בהמשך',()=>1]];
+let rest=L.filter(i=>!i.done);
+G.forEach(([t,f])=>{const g=rest.filter(f).sort(srt);rest=rest.filter(i=>!g.includes(i));if(g.length)h+=`<h2>${t}</h2>`+g.map(row).join('')});
+const d=L.filter(i=>i.done);if(d.length)h+='<h2>הושלמו</h2>'+d.map(row).join('');
+if(!L.length)h+='<p style="margin-top:20px">אין משימות כאן עדיין.</p>';return h}
+function budget(){const its=S.items,sum=(l,k)=>l.reduce((a,i)=>a+(+i[k]||0),0),b=+S.budget||0,cl=sum(its,'pr'),pd=sum(its,'pa');
+const f2=(i,k,l)=>`<label style="margin:8px 0 0">${l}<input data-f="${k}" data-id="${i.id}" type="number" inputmode="numeric" min="0" value="${i[k]??''}"></label>`;
+let h=`<h1>תקציב</h1><div class="card"><label style="margin:0">התקציב הכולל שלי (₪)<input data-g="budget" type="number" inputmode="numeric" min="0" value="${b||''}"></label></div><div class="card"><div class="kv"><span>סה״כ עלויות</span><b>${money(cl)}</b></div><div class="kv"><span>שולם</span><b>${money(pd)}</b></div><div class="kv"><span>נשאר לשלם</span><b>${money(cl-pd)}</b></div>${b?`<div class="kv"><span>נשאר מהתקציב</span><b style="color:${b-cl<0?'var(--warn)':'var(--ok)'}">${money(b-cl)}</b></div>`:''}</div>`;
+Object.keys(S.ev).forEach(e=>{const l=its.filter(i=>i.ev===e),c=sum(l,'pr'),p=sum(l,'pa'),d=S.ev[e].date;
+h+=`<h2 class="evh">${en(e)}</h2><div class="sm" style="margin-bottom:8px">${d?'לתשלום עד '+fd(d):'עוד אין תאריך'} · עולה ${money(c)} · שולם ${money(p)} · נשאר ${money(c-p)}</div>`+l.map(i=>`<div class="card"><b>${esc(i.l)}</b>${i.v?` <span class="sm">· ${esc(i.v)}</span>`:''}<div class="g3">${f2(i,'pr','עולה')}${f2(i,'pa','שולם')}<div><div class="sm">נשאר</div><b>${money((+i.pr||0)-(+i.pa||0))}</b></div></div></div>`).join('')});
+return h}
+function events(){let h='<h1>האירועים שלי</h1>';
+Object.keys(S.ev).forEach(e=>{h+=`<div class="card"><b>${en(e)}</b><label style="margin-top:6px">תאריך<input type="date" data-ed="${e}" value="${S.ev[e].date||''}"></label>${e!=='wedding'?`<button class="lnk" data-a="rm" data-e="${e}">${arm==='r'+e?'בטוחה? המשימות שלו יימחקו, לחצי שוב':'הסרת האירוע'}</button>`:''}</div>`});
+const free=ORDER.filter(x=>!S.ev[x]);if(free.length)h+='<h2>להוסיף אירוע</h2><div class="chips">'+free.map(x=>`<button class="chip" data-a="ae" data-e="${x}">+ ${en(x)}</button>`).join('')+'</div>';
+h+='<h2>משימה משלי</h2>';
+h+=addOpen?`<div class="card"><label style="margin:0">מה צריך לעשות?<input id="cn"></label><label>לאיזה אירוע?<select id="ce">${Object.keys(S.ev).map(e=>`<option value="${e}">${en(e)}</option>`).join('')}<option value="gen">כללי</option></select></label><label>דד ליין (לא חובה)<input id="cd" type="date"></label><button class="btn" data-a="ad">הוספה</button></div>`:'<button class="chip" data-a="ao">+ הוספת משימה</button>';
+h+=`<p style="margin-top:28px" class="sm">הנתונים נשמרים במכשיר הזה בלבד. כדי שהכול יישאר, פתחי את הקישור תמיד באותו דפדפן (כרום או ספארי) ולא מתוך אינסטגרם.</p><button class="lnk" style="color:var(--acc);display:block" data-a="mo">איך לשמור ולהוסיף למסך הבית</button><button class="lnk" data-a="rs">${arm==='x'?'בטוחה? כל הנתונים יימחקו, לחצי שוב':'התחלה מחדש'}</button>`;return h}
+const nav=()=>'<nav>'+[['t','','משימות'],['b','','תקציב'],['e','','אירועים']].map(([k,i,l])=>`<button class="${tab===k?'on':''}" data-a="tab" data-e="${k}">${l}</button>`).join('')+'</nav>';
+const by=()=>`<a class="by" href="https://www.instagram.com/adi.halperin" target="_blank" rel="noopener"><small>המערכת נבנתה על ידי</small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span dir="ltr">@adi.halperin</span></a><p class="sm" style="text-align:center;margin:10px 0 0;font-size:11.5px">המערכת ניתנת כפי שהיא, כהמלצה כללית בלבד. הדד ליינים הם הצעות, והאחריות על ההזמנות והתשלומים היא של כל משתמשת.</p>`;
+function render(){$('#app').innerHTML=(S?({t:tasks,b:budget,e:events})[tab]():wiz())+by()+(S?nav():'');$('#md').innerHTML=MD?md():''}
+document.addEventListener('click',x=>{const b=x.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,e=b.dataset.e,k=b.dataset.k,it=S&&S.items.find(i=>i.id===id);ob.err='';
+if(a==='te'){const on=ob.evs.includes(e);ob.evs=ob.evs.filter(y=>y!==e);if(!on){ob.evs.push(e);if(e==='chh')ob.evs=ob.evs.filter(y=>y!=='challah'&&y!=='henna');if(e==='challah'||e==='henna')ob.evs=ob.evs.filter(y=>y!=='chh')}}
+else if(a==='nd'){ob.nd[e]=ob.nd[e]?0:1;if(ob.nd[e])ob.dates[e]=''}
+else if(a==='cx'){ob.x[e][k][1]^=1}
+else if(a==='xa'){const v=$('#xi').value.trim();if(v)(ob.x[e]=ob.x[e]||[]).push([v,1])}
+else if(a==='ci'){ob.sel[e][k]=ob.sel[e][k]?0:1}
+else if(a==='bk'){ob.step--}
+else if(a==='nx'){const s=ob.step,ids=ords(ob.evs);
+if(s===0){if(!ob.date){ob.err='נא לבחור תאריך חתונה';return render(),ob.err=''}}
+else if(s>1){const ev=ids[s-2];if(ev!=='wedding'&&!ob.dates[ev]&&!ob.nd[ev]){ob.err='נא לבחור תאריך לאירוע';return render()}}
+if(s===2+ids.length-1){finish()}else ob.step++}
+else if(a==='mc'){MD=false;try{localStorage.setItem(K+'-tip','1')}catch(_){}}
+else if(a==='mo'){MD=true}
+else if(a==='tg'){it.done=it.done?0:1;save()}
+else if(a==='op'){OPEN=OPEN===id?null:id}
+else if(a==='fl'){FILT=e}
+else if(a==='tab'){tab=e;arm='';scrollTo(0,0)}
+else if(a==='de'){if(arm==='d'+id){S.items=S.items.filter(i=>i.id!==id);arm='';save()}else arm='d'+id}
+else if(a==='rm'){if(arm==='r'+e){delete S.ev[e];S.items=S.items.filter(i=>i.ev!==e);FILT='all';arm='';save()}else arm='r'+e}
+else if(a==='ae'){S.ev[e]={date:''};S.items.push(...mk(e));save()}
+else if(a==='ao'){addOpen=true}
+else if(a==='ad'){const n=$('#cn').value.trim();if(n){S.items.push({id:'c'+Date.now().toString(36),ev:$('#ce').value,l:n,d:0,o:$('#cd').value,done:0});addOpen=false;save();tab='t'}}
+else if(a==='rs'){if(arm==='x'){S=null;try{localStorage.removeItem(K)}catch(_){}ob={step:0,name:'',date:'',evs:['wedding'],sel:{},dates:{},nd:{},x:{},err:''};arm=''}else arm='x'}
+render()});
+document.addEventListener('input',x=>{const t=x.target;if(t.dataset.ob==='name')ob.name=t.value});
+document.addEventListener('change',x=>{const t=x.target,d=t.dataset;
+if(d.ob==='date')ob.date=t.value;else if(d.ob==='d'){ob.dates[d.e]=t.value;ob.nd[d.e]=0;render()}
+else if(d.f){const i=S.items.find(y=>y.id===d.id);i[d.f]=t.type==='number'?(t.value===''?'':+t.value):t.value;save();render()}
+else if(d.g){S.budget=+t.value||0;save();render()}
+else if(d.ed){S.ev[d.ed].date=t.value;save();render()}});
+render();
+</script>
+</body>
+</html>
